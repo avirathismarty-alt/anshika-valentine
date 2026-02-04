@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Anshika ❤️ My Valentine</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg,#ff758c,#ff7eb3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Arial', sans-serif;
+  overflow: hidden;
+}
+
+.card {
+  background: white;
+  padding: 30px;
+  border-radius: 25px;
+  text-align: center;
+  width: 90%;
+  max-width: 360px;
+  box-shadow: 0 0 30px rgba(0,0,0,0.25);
+  animation: pop 1s ease;
+}
+
+@keyframes pop {
+  0% {transform: scale(0.7); opacity: 0;}
+  100% {transform: scale(1); opacity: 1;}
+}
+
+h1 {
+  color: #ff3e6c;
+}
+
+p {
+  font-size: 17px;
+  color: #444;
+}
+
+button {
+  padding: 12px 22px;
+  border: none;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  margin: 10px;
+}
+
+#yes {
+  background: #ff3e6c;
+  color: white;
+}
+
+#no {
+  background: #ddd;
+}
+
+.heart {
+  position: absolute;
+  font-size: 20px;
+  animation: float 4s linear infinite;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(100vh);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-10vh);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+  <h1>Anshika ❤️</h1>
+  <p>
+    Babyy, you are not just my Valentine...  
+    You are my smile, my peace, my safe place 🌹  
+    <br><br>
+    Will you be my Valentine forever? 💍✨
+  </p>
+
+  <button id="yes" onclick="yesClicked()">YES BABYY 😍</button>
+  <button id="no" onmouseover="moveButton()">NO 🙈</button>
+</div>
+
+<script>
+function yesClicked() {
+  document.body.innerHTML = `
+  <div style="color:white; text-align:center;">
+    <h1>YAYYY ANSHIKA ❤️🥰</h1>
+    <h2>Babyy, you just made me the happiest person alive 💖</h2>
+    <p>I promise to choose you again and again 🌹✨</p>
+  </div>`;
+}
+
+function moveButton() {
+  const btn = document.getElementById("no");
+  btn.style.position = "absolute";
+  btn.style.left = Math.random() * 80 + "vw";
+  btn.style.top = Math.random() * 80 + "vh";
+}
+
+// Floating hearts
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 4000);
+}, 250);
+</script>
+
+</body>
+</html>
